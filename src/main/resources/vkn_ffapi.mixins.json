@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "client": [
+    "client.rendering.ArmorFeatureRendererMixin",
+    "client.rendering.EntityRenderersMixin",
+    "event.lifecycle.client.ClientWorldClientEntityHandlerMixin"
+  ],
+  "mixins": [
+    "blockview.WorldViewMixin",
+    "event.lifecycle.ChunkGeneratingMixin",
+    "resource.loader.DatapackCommandMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
