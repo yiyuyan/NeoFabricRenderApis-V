@@ -1,8 +1,15 @@
+buildscript {
+    dependencies {
+        classpath 'io.github.yiyuyan:SuperAccessTransformerPlugin:1.000'
+    }
+}
+
 plugins {
     id 'dev.architectury.loom' version '1.11-SNAPSHOT'
     id 'maven-publish'
-    id 'sat-plugin' version '1.000'
 }
+
+apply plugin: 'io.github.yiyuyan.sat-plugin'
 
 group = project.maven_group
 version = project.mod_version
