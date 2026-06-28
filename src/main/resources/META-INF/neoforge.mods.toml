@@ -1,16 +1,15 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
 #issueTrackerURL = ""
-license = "LGPL-3"
+license = "Apache-2.0"
 
 [[mods]]
 modId = "vkn_ffapi"
 version = "${version}"
 displayName = "VulkanNeoForgedFabricAPI"
-authors = "FabricMC,commonplace(KSmc_brigade)"
+authors = "FabricMC, Sinytra, commonplace(KSmc_brigade)"
 description = '''
 There's nothing.
-Thanks,FabricMC and ArchitecturyTeam
 '''
 #logoFile = ""
 
