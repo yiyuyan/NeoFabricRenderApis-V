@@ -24,8 +24,8 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import net.fabricmc.fabric.api.blockview.v2.FabricBlockView;
 import net.fabricmc.fabric.api.blockview.v2.RenderDataBlockEntity;
-import net.fabricmc.fabric.mixin.blockview.BlockEntityMixin;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.spongepowered.asm.mixin.Mixin;
@@ -103,7 +103,6 @@ public abstract class ChunkRendererRegionBuilderMixin {
 			if (pos.getX() >= xMin && pos.getX() <= xMax
 					&& pos.getY() >= yMin && pos.getY() <= yMax
 					&& pos.getZ() >= zMin && pos.getZ() <= zMax) {
-
 				final Object data = ((RenderDataBlockEntity)entry.getValue()).getRenderData();
 
 				if (data != null) {

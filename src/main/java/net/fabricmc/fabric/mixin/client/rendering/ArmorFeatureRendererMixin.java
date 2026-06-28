@@ -19,6 +19,7 @@ package net.fabricmc.fabric.mixin.client.rendering;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.Map;
 
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -37,22 +38,22 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 @Mixin(HumanoidArmorLayer.class)
-public abstract class ArmorFeatureRendererMixin<T extends LivingEntity, M extends HumanoidModel<T>, A extends HumanoidModel<T>> extends RenderLayer<T, M> {
+public abstract class ArmorFeatureRendererMixin extends RenderLayer<LivingEntity, HumanoidModel<LivingEntity>> {
 	@Shadow
-    public static Map<String, ResourceLocation> ARMOR_LOCATION_CACHE;
+	@Final
+	private static Map<String, ResourceLocation> ARMOR_LOCATION_CACHE;
 
-	public ArmorFeatureRendererMixin(RenderLayerParent<T, M> arg) {
-		super(arg);
+	private ArmorFeatureRendererMixin(RenderLayerParent<LivingEntity, HumanoidModel<LivingEntity>> context) {
+		super(context);
 	}
 
-
-	@Inject(method = "renderArmorPiece", at = @At("HEAD"), cancellable = true)
-	private void renderArmor(PoseStack arg, MultiBufferSource arg2, T arg3, EquipmentSlot arg4, int k, A arg5, CallbackInfo ci) {
-		ItemStack stack = arg3.getItemBySlot(arg4);
+	@Inject(method = "renderArmorPiece(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;ILnet/minecraft/client/model/HumanoidModel;FFFFFF)V", at = @At("HEAD"), cancellable = true)
+	private void renderArmor(PoseStack matrices, MultiBufferSource vertexConsumers, LivingEntity entity, EquipmentSlot armorSlot, int light, HumanoidModel<LivingEntity> model, float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo ci) {
+		ItemStack stack = entity.getItemBySlot(armorSlot);
 		ArmorRenderer renderer = ArmorRendererRegistryImpl.get(stack.getItem());
 
 		if (renderer != null) {
-			renderer.render(arg, arg2, stack, (LivingEntity) arg3, arg4, k, (HumanoidModel<LivingEntity>) getParentModel());
+			renderer.render(matrices, vertexConsumers, stack, entity, armorSlot, light, getParentModel());
 			ci.cancel();
 		}
 	}

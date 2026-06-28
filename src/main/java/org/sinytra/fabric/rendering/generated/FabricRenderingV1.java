@@ -5,7 +5,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.neoforge.common.NeoForge;
 
-public class FabricRenderingV1 {
+public class FabricRenderingV1{
 
     public void onInitializeClient() {
         IEventBus bus = ModLoadingContext.get().getActiveContainer().getEventBus();

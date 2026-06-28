@@ -130,7 +130,7 @@ public final class EventFactory {
 	 *
 	 * @deprecated Do not use, will be removed in a future release.
 	 */
-@Deprecated
+	@Deprecated(forRemoval = true)
 	public static void invalidate() {
 		EventFactoryImpl.invalidate();
 	}

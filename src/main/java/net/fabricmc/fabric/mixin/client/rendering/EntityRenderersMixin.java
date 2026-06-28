@@ -16,6 +16,7 @@
 
 package net.fabricmc.fabric.mixin.client.rendering;
 
+import com.google.common.collect.ImmutableMap;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.fabricmc.fabric.impl.client.rendering.RegistrationHelperImpl;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -26,28 +27,45 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(EntityRenderers.class)
 public abstract class EntityRenderersMixin {
+
+	@Unique
+	private static EntityType<? extends LivingEntity> type;
+
+	@Inject(method = "method_32174",at = @At("HEAD"))
+	private static void createEntityRenderer(ImmutableMap.Builder builder, EntityRendererProvider.Context arg, EntityType arg2, EntityRendererProvider arg3, CallbackInfo ci){
+		type = arg2;
+	}
+
 	// synthetic lambda in reloadEntityRenderers
 	@SuppressWarnings({"unchecked", "rawtypes"})
-	@Redirect(method = {"method_32174", "method_32175"}, require = 1, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/EntityRendererProvider;create(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)Lnet/minecraft/client/renderer/entity/EntityRenderer;"))
+	@Redirect(method = {"method_32174"}, require = 1, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/EntityRendererProvider;create(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)Lnet/minecraft/client/renderer/entity/EntityRenderer;"))
 	private static EntityRenderer<?> createEntityRenderer(EntityRendererProvider instance, EntityRendererProvider.Context context) {
-		EntityRenderer<?> entityRenderer = instance.create(context);
+		EntityRenderer<?> entityRenderer =instance.create(context);
 
-		if (entityRenderer instanceof LivingEntityRenderer) { // Must be living for features
+		if (entityRenderer instanceof LivingEntityRenderer && type instanceof EntityType<? extends LivingEntity> entityType) { // Must be living for features
 			LivingEntityRendererAccessor accessor = (LivingEntityRendererAccessor) entityRenderer;
-			LivingEntityFeatureRendererRegistrationCallback.EVENT.invoker().registerRenderers((EntityType<? extends LivingEntity>) instance, (LivingEntityRenderer) entityRenderer, new RegistrationHelperImpl(accessor::callAddFeature), context);
+			LivingEntityFeatureRendererRegistrationCallback.EVENT.invoker().registerRenderers(type, (LivingEntityRenderer) entityRenderer, new RegistrationHelperImpl(accessor::callAddFeature), context);
 		}
 
 		return entityRenderer;
 	}
 
+	@Inject(method = "method_32174",at = @At("TAIL"))
+	private static void createEntityRendererEnd(ImmutableMap.Builder builder, EntityRendererProvider.Context arg, EntityType arg2, EntityRendererProvider arg3, CallbackInfo ci){
+		type = null;
+	}
+
 	// private static synthetic method_32175(Lcom/google/common/collect/ImmutableMap$Builder;Lnet/minecraft/class_5617$class_5618;Ljava/lang/String;Lnet/minecraft/class_5617;)V
 	@SuppressWarnings({"unchecked", "rawtypes"})
-	@Redirect(method = {"method_32175", "method_32174"}, require = 1, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/EntityRendererProvider;create(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)Lnet/minecraft/client/renderer/entity/EntityRenderer;"))
+	@Redirect(method = {"method_32175"}, require = 1, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/EntityRendererProvider;create(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)Lnet/minecraft/client/renderer/entity/EntityRenderer;"))
 	private static EntityRenderer<? extends Player> createPlayerEntityRenderer(EntityRendererProvider playerEntityRendererFactory, EntityRendererProvider.Context context) {
 		EntityRenderer<? extends Player> entityRenderer = playerEntityRendererFactory.create(context);
 

@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.fabricmc.fabric.api.blockview.v2.FabricBlockView;
 import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -43,7 +44,7 @@ import org.jetbrains.annotations.Nullable;
  * Base class for specialized model implementations that need to wrap other baked models.
  * Avoids boilerplate code for pass-through methods.
  */
-public abstract class ForwardingBakedModel implements BakedModel, WrapperBakedModel {
+public abstract class ForwardingBakedModel implements BakedModel, WrapperBakedModel,FabricBakedModel {
 	/** implementations must set this somehow. */
 	protected BakedModel wrapped;
 
@@ -54,17 +55,17 @@ public abstract class ForwardingBakedModel implements BakedModel, WrapperBakedMo
 	public ForwardingBakedModel() {
 	}
 
-
+	@Override
 	public boolean isVanillaAdapter() {
 		return ((FabricBakedModel)wrapped).isVanillaAdapter();
 	}
 
-
+	@Override
 	public void emitBlockQuads(BlockAndTintGetter blockView, BlockState state, BlockPos pos, Supplier<RandomSource> randomSupplier, RenderContext context) {
 		((FabricBakedModel)wrapped).emitBlockQuads(blockView, state, pos, randomSupplier, context);
 	}
 
-
+	@Override
 	public void emitItemQuads(ItemStack stack, Supplier<RandomSource> randomSupplier, RenderContext context) {
 		((FabricBakedModel)wrapped).emitItemQuads(stack, randomSupplier, context);
 	}

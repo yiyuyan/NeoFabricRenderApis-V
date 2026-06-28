@@ -1,15 +1,7 @@
-buildscript {
-    dependencies {
-        classpath 'io.github.yiyuyan:SuperAccessTransformerPlugin:1.000'
-    }
-}
-
 plugins {
     id 'dev.architectury.loom' version '1.11-SNAPSHOT'
     id 'maven-publish'
 }
-
-apply plugin: 'io.github.yiyuyan.sat-plugin'
 
 group = project.maven_group
 version = project.mod_version
@@ -17,15 +9,16 @@ version = project.mod_version
 base {
     archivesName = project.archives_name
 }
-superAccessTransformer{
-    packageName("net.minecraft.world.entity.npc.".replace(".","/"))
-}
 
 repositories {
     // Add NeoForged repository.
     maven {
         name = 'NeoForged'
         url = 'https://maven.neoforged.net/releases'
+    }
+    maven {
+        name = "Sinytra"
+        url = uri("https://maven.su5ed.dev/releases")
     }
 
 
@@ -38,6 +31,9 @@ repositories {
 
 loom {
     silentMojangMappingsLicense()
+    neoForge{
+        accessTransformers = files("src/main/resources/META-INF/accesstransformer.cfg")
+    }
 }
 
 dependencies {
@@ -45,7 +41,9 @@ dependencies {
     mappings loom.officialMojangMappings()
     neoForge "net.neoforged:neoforge:$project.neoforge_version"
 
-    implementation("net.fabricmc:fabric-loader:0.15.10")
+    include("org.sinytra:forgified-fabric-loader:$versionForgifiedFabricLoader:full")
+    compileOnly("org.sinytra:forgified-fabric-loader:$versionForgifiedFabricLoader")
+    runtimeOnly("org.sinytra:forgified-fabric-loader:$versionForgifiedFabricLoader:full")
 }
 
 processResources {

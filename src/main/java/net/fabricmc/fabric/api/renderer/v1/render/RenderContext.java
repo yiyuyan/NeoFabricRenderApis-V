@@ -143,8 +143,7 @@ public interface RenderContext {
 	 * or {@link FabricBakedModel#emitItemQuads(ItemStack, Supplier, RenderContext) emitItemQuads} on the baked model
 	 * that you want to consume instead.
 	 */
-
-	@Deprecated
+	@Deprecated(forRemoval = true)
 	BakedModelConsumer bakedModelConsumer();
 
 	/**
@@ -152,12 +151,12 @@ public interface RenderContext {
 	 * or {@link FabricBakedModel#emitItemQuads(ItemStack, Supplier, RenderContext) emitItemQuads} on the baked model
 	 * that you want to consume instead.
 	 */
-	@Deprecated
+	@Deprecated(forRemoval = true)
 	default Consumer<BakedModel> fallbackConsumer() {
 		return bakedModelConsumer();
 	}
 
-
+	@Deprecated(forRemoval = true)
 	interface BakedModelConsumer extends Consumer<BakedModel> {
 		/**
 		 * Render a baked model by processing its {@linkplain BakedModel#getQuads} using the rendered block state.

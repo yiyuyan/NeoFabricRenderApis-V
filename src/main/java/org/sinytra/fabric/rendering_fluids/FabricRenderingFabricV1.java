@@ -6,7 +6,6 @@ import net.neoforged.fml.ModLoadingContext;
 
 public class FabricRenderingFabricV1 {
 
-
     public void onInitializeClient() {
         IEventBus bus = ModLoadingContext.get().getActiveContainer().getEventBus();
         bus.addListener(FluidRendererCompat::onClientSetup);
