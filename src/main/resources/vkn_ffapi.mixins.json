@@ -57,7 +57,8 @@
     "resource.loader.ServerRecipeManagerMixin",
     "resource.loader.SimpleResourceReloadMixin",
     "resource.loader.SynchronizeRegistriesTaskMixin",
-    "resource.loader.TestServerMixin"
+    "resource.loader.TestServerMixin",
+    "resource.loader.accessors.ResourcePackManagerAccessor"
   ],
   "server": [
     "resource.loader.server.LanguageMixin"

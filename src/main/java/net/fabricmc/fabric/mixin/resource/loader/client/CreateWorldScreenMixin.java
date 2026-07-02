@@ -19,6 +19,7 @@ package net.fabricmc.fabric.mixin.resource.loader.client;
 import java.io.File;
 
 import com.mojang.datafixers.util.Pair;
+import net.fabricmc.fabric.mixin.resource.loader.accessors.ResourcePackManagerAccessor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -49,7 +50,7 @@ public abstract class CreateWorldScreenMixin extends Screen {
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/world/CreateWorldScreen;createServerConfig(Lnet/minecraft/resource/ResourcePackManager;Lnet/minecraft/resource/DataConfiguration;)Lnet/minecraft/server/SaveLoading$ServerConfig;"))
 	private static ResourcePackManager onCreateResManagerInit(ResourcePackManager manager) {
 		// Add mod data packs to the initial res pack manager so they are active even if the user doesn't use custom data packs
-		manager.providers.add(new ModResourcePackCreator(ResourceType.SERVER_DATA));
+		((ResourcePackManagerAccessor)manager).getProviders().add(new ModResourcePackCreator(ResourceType.SERVER_DATA));
 		return manager;
 	}
 
@@ -63,6 +64,6 @@ public abstract class CreateWorldScreenMixin extends Screen {
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/resource/ResourcePackManager;scanPacks()V", shift = At.Shift.BEFORE))
 	private void onScanPacks(CallbackInfoReturnable<Pair<File, ResourcePackManager>> cir) {
 		// Allow to display built-in data packs in the data pack selection screen at world creation.
-		this.packManager.providers.add(new ModResourcePackCreator(ResourceType.SERVER_DATA));
+		((ResourcePackManagerAccessor)this.packManager).getProviders().add(new ModResourcePackCreator(ResourceType.SERVER_DATA));
 	}
 }
