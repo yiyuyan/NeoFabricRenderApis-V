@@ -1,0 +1,10 @@
+accessWidener v2 named
+accessible class net/minecraft/resource/NamespaceResourceManager
+accessible field net/minecraft/resource/NamespaceResourceManager type Lnet/minecraft/resource/ResourceType;
+accessible method net/minecraft/resource/NamespaceResourceManager getMetadataPath (Lnet/minecraft/util/Identifier;)Lnet/minecraft/util/Identifier;
+accessible method net/minecraft/resource/NamespaceResourceManager loadMetadata (Lnet/minecraft/resource/InputSupplier;)Lnet/minecraft/resource/metadata/ResourceMetadata;
+accessible class net/minecraft/client/render/chunk/ChunkRendererRegionBuilder$ClientChunk
+accessible class net/minecraft/resource/FileResourcePackProvider
+accessible field net/minecraft/resource/FileResourcePackProvider source Lnet/minecraft/resource/ResourcePackSource;
+accessible class net/minecraft/resource/ResourcePackManager
+accessible field net/minecraft/resource/ResourcePackManager providers Ljava/util/Set;

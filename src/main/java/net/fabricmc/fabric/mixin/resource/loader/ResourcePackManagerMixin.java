@@ -77,7 +77,10 @@ public abstract class ResourcePackManagerMixin {
 			}
 		}
 
-		// On server, add the mod resource pack provider.
+		// Add the mod resource pack provider for client resource packs
+		providers.add(ModResourcePackCreator.CLIENT_RESOURCE_PACK_PROVIDER);
+
+		// On server, also add the mod resource pack provider for server data.
 		if (shouldAddServerProvider) {
 			providers.add(new ModResourcePackCreator(ResourceType.SERVER_DATA));
 		}
