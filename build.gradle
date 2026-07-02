@@ -29,8 +29,9 @@ repositories {
 }
 
 loom {
+    accessWidenerPath = file("src/main/resources/vkn_ffapi.accesswidener")
     neoForge{
-        accessTransformers = files("src/main/resources/META-INF/accesstransformer.cfg")
+        enableTransitiveAccessWideners = true
     }
 }
 
