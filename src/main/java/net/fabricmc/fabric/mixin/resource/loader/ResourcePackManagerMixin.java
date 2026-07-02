@@ -69,9 +69,9 @@ public abstract class ResourcePackManagerMixin {
 		boolean shouldAddServerProvider = false;
 
 		for (ResourcePackProvider provider : this.providers) {
-			if (provider instanceof FileResourcePackProvider
-					&& (((FileResourcePackProvider) provider).source == ResourcePackSource.WORLD
-					|| ((FileResourcePackProvider) provider).source == ResourcePackSource.SERVER)) {
+			if (provider instanceof FileResourcePackProvider frpp
+					&& (((FileResourcePackProviderAccessor) frpp).getSource() == ResourcePackSource.WORLD
+					|| ((FileResourcePackProviderAccessor) frpp).getSource() == ResourcePackSource.SERVER)) {
 				shouldAddServerProvider = true;
 				break;
 			}

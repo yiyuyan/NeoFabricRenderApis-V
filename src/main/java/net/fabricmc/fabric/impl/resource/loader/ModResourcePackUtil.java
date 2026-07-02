@@ -94,6 +94,20 @@ public final class ModResourcePackUtil {
 		LOGGER.debug("[Fabric] Starting internal pack sorting with: {}", enabledProfiles.stream().map(ResourcePackProfile::getId).toList());
 		enabledProfiles.removeIf(profile -> ((FabricResourcePackProfile) profile).fabric_isHidden());
 		LOGGER.debug("[Fabric] Removed all internal packs, result: {}", enabledProfiles.stream().map(ResourcePackProfile::getId).toList());
+
+		List<ResourcePackProfile> highPriorityPacks = new ArrayList<>();
+		Iterator<ResourcePackProfile> iterator = enabledProfiles.iterator();
+		while (iterator.hasNext()) {
+			ResourcePackProfile profile = iterator.next();
+			String id = profile.getId();
+			if (ModResourcePackCreator.HIGH_CONTRAST.equals(id) ||
+					ModResourcePackCreator.PROGRAMMER_ART.equals(id) ||
+					"vanilla".equals(id)) {
+				highPriorityPacks.add(profile);
+				iterator.remove();
+			}
+		}
+
 		ListIterator<ResourcePackProfile> it = enabledProfiles.listIterator();
 		Set<String> seen = new LinkedHashSet<>();
 
@@ -108,6 +122,25 @@ public final class ModResourcePackUtil {
 					it.add(p);
 					LOGGER.debug("[Fabric] cur @ {}, auto-enabled {}, currently enabled: {}", profile.getId(), p.getId(), seen);
 				}
+			}
+		}
+
+		for (ResourcePackProfile profile : highPriorityPacks) {
+			String id = profile.getId();
+			if ("vanilla".equals(id)) {
+				enabledProfiles.add(profile);
+			}
+		}
+		for (ResourcePackProfile profile : highPriorityPacks) {
+			String id = profile.getId();
+			if (ModResourcePackCreator.PROGRAMMER_ART.equals(id)) {
+				enabledProfiles.add(profile);
+			}
+		}
+		for (ResourcePackProfile profile : highPriorityPacks) {
+			String id = profile.getId();
+			if (ModResourcePackCreator.HIGH_CONTRAST.equals(id)) {
+				enabledProfiles.add(profile);
 			}
 		}
 

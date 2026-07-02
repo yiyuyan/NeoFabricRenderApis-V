@@ -44,8 +44,8 @@ public class ModResourcePackCreator implements ResourcePackProvider {
 	 * The ID of the root resource pack profile for bundled packs.
 	 */
 	public static final String FABRIC = "fabric";
-	private static final String PROGRAMMER_ART = "programmer_art";
-	private static final String HIGH_CONTRAST = "high_contrast";
+	public static final String PROGRAMMER_ART = "programmer_art";
+	public static final String HIGH_CONTRAST = "high_contrast";
 	public static final Set<String> POST_CHANGE_HANDLE_REQUIRED = Set.of(FABRIC, PROGRAMMER_ART, HIGH_CONTRAST);
 	@VisibleForTesting
 	public static final Predicate<Set<String>> BASE_PARENT = enabled -> enabled.contains(FABRIC);

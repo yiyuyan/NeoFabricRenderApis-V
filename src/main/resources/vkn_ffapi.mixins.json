@@ -35,8 +35,7 @@
     "resource.loader.client.GameOptionsMixin",
     "resource.loader.client.GameOptionsWriteVisitorMixin",
     "resource.loader.client.KeyedResourceReloadListenerClientMixin",
-    "resource.loader.client.ResourcePackOrganizerMixin",
-    "resource.loader.client.VanillaResourcePackProviderMixin"
+    "resource.loader.client.ResourcePackOrganizerMixin"
   ],
   "mixins": [
     "blockview.BlockEntityMixin",
@@ -45,6 +44,7 @@
     "rendering.data.BlockEntityMixin",
     "rendering.data.WorldViewMixin",
     "resource.loader.DatapackCommandMixin",
+    "resource.loader.FileResourcePackProviderAccessor",
     "resource.loader.KeyedResourceReloadListenerMixin",
     "resource.loader.LifecycledResourceManagerImplMixin",
     "resource.loader.MinecraftServerMixin",
